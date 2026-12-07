@@ -147,10 +147,10 @@
             <!-- Navigation Links -->
             <nav class="hidden lg:flex items-center space-x-3 xl:space-x-6 font-semibold text-xs xl:text-sm text-slate-300">
                 <a href="#kreu" class="whitespace-nowrap hover:text-brand-400 transition-colors">Kreu</a>
-                <a href="#kurset" class="whitespace-nowrap hover:text-brand-400 transition-colors">Programet e kurseve</a>
+                <a href="#kurset" class="whitespace-nowrap hover:text-brand-400 transition-colors">Programet e Kurseve</a>
                 <a href="#llogaritësi" class="whitespace-nowrap hover:text-brand-400 transition-colors">Çmimet</a>
-                <a href="#faq" class="whitespace-nowrap hover:text-brand-400 transition-colors">Pyetje të shpeshta</a>
-                <a href="https://kursekimie.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-brand-400 transition-colors">Portali mësimor online</a>
+                <a href="#faq" class="whitespace-nowrap hover:text-brand-400 transition-colors">Pyetje të Shpeshta</a>
+                <a href="https://kursekimie.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-brand-400 transition-colors">Kursi Online</a>
             </nav>
 
             <!-- Action Buttons -->
@@ -173,11 +173,11 @@
         <!-- Mobile Navigation Menu -->
         <div id="mobileMenu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-6 py-6 space-y-4 text-slate-200 text-base font-semibold">
             <a href="#kreu" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Kreu</a>
-            <a href="#kurset" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Programet e kurseve</a>
+            <a href="#kurset" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Programet e Kurseve</a>
             <a href="#llogaritësi" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Çmimet</a>
         
-            <a href="#faq" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Pyetje të shpeshta</a>
-            <a href="https://kursekimie.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="block hover:text-brand-400 py-1">Portali mësimor online</a>
+            <a href="#faq" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Pyetje të Shpeshta</a>
+            <a href="https://kursekimie.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="block hover:text-brand-400 py-1">Kursi Online</a>
             
             <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
                 <a href="#" data-email-link="default" class="w-full py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-center flex items-center justify-center space-x-2">
@@ -665,7 +665,7 @@
                         <i class="fa-solid fa-chevron-down text-brand-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
                     <p class="text-slate-300 text-xs sm:text-sm mt-4 leading-relaxed border-t border-slate-800/80 pt-3">
-                        Jo, shënimet paraqiten me shkrim nëpërmjet app-ev si Samsung Note, whiteboard ose windows note. Tableti grafik i lidhuar me laptopin e kryen të gjithë këtë proces.
+                        Jo, shënimet paraqiten me shkrim nëpërmjet app-ev si Samsung Note, whiteboard ose windows note. Tableti grafik i lidhuar me laptopin e krzen të gjithë këtë proces.
                     </p>
                 </details>
 
@@ -722,6 +722,8 @@
                     <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Programi i Zgjedhur</label>
                     <input type="text" id="modalCourseTitle" readonly class="w-full min-h-11 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-xs text-brand-300 font-bold cursor-not-allowed">
                 </div>
+
+                <p id="bookingError" class="hidden text-sm text-red-300" role="alert" aria-live="polite"></p>
 
                 <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-slate-950 font-black text-xs shadow-lg shadow-brand-500/20 hover:brightness-110 transition-all">
                     Konfirmo Rezervimin Falas
@@ -861,6 +863,10 @@
         async function submitRegistration(e) {
             e.preventDefault();
 
+            const bookingError = document.getElementById('bookingError');
+            bookingError.classList.add('hidden');
+            bookingError.textContent = '';
+
             const fullName = document.getElementById('fullName').value.trim();
             const phoneNumber = document.getElementById('phoneNumber').value.trim();
             const schoolLevel = document.getElementById('schoolLevel').value.trim();
@@ -903,17 +909,8 @@
                 closeBookingModal();
                 document.getElementById('successDialog').classList.remove('hidden');
             } catch (error) {
-                const emailSubject = encodeURIComponent('Rezervim i ri - Seanca e parë falas');
-                const emailBody = encodeURIComponent(
-                    `Emri: ${fullName}\nTelefoni: ${phoneNumber}\nKlasa/Universiteti: ${schoolLevel || 'Nuk u dhënë'}\nProgrami: ${courseName}`
-                );
-
-                const emailUrl = `mailto:${contactInfo.email}?subject=${emailSubject}&body=${emailBody}`;
-
-                window.location.href = emailUrl;
-
-                closeBookingModal();
-                document.getElementById('successDialog').classList.remove('hidden');
+                bookingError.textContent = 'Rezervimi nuk u dërgua. Kontrolloni lidhjen tuaj me internetin dhe provoni përsëri.';
+                bookingError.classList.remove('hidden');
             } finally {
                 submitButton.disabled = false;
                 submitButton.textContent = originalButtonText;
