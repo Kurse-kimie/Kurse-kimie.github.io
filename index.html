@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sq" class="scroll-smooth"> 
+<html lang="sq" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -173,11 +173,11 @@
         <!-- Mobile Navigation Menu -->
         <div id="mobileMenu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-6 py-6 space-y-4 text-slate-200 text-base font-semibold">
             <a href="#kreu" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Kreu</a>
-            <a href="#kurset" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Programet e kurseve</a>
+            <a href="#kurset" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Programet e Kurseve</a>
             <a href="#llogaritësi" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Çmimet</a>
         
-            <a href="#faq" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Pyetje të shpeshta</a>
-            <a href="https://kursekimie.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="block hover:text-brand-400 py-1">Kursi mësimor online</a>
+            <a href="#faq" onclick="toggleMobileNav()" class="block hover:text-brand-400 py-1">Pyetje të Shpeshta</a>
+            <a href="https://kursekimie.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="block hover:text-brand-400 py-1">Kursi Online</a>
             
             <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
                 <a href="#" data-email-link="default" class="w-full py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-center flex items-center justify-center space-x-2">
@@ -873,6 +873,8 @@
             const courseName = document.getElementById('modalCourseTitle').value || 'Program i zgjedhur';
 
             if (!fullName || !phoneNumber) {
+                bookingError.textContent = 'Ju lutemi plotësoni emrin dhe numrin e telefonit.';
+                bookingError.classList.remove('hidden');
                 return;
             }
 
@@ -902,14 +904,15 @@
                     body: JSON.stringify(payload)
                 });
 
-                if (!response.ok) {
-                    throw new Error('Registration request failed.');
+                const result = await response.json();
+                if (!response.ok || (result.success !== true && result.success !== 'true')) {
+                    throw new Error(result.message || 'FormSubmit did not accept the reservation.');
                 }
 
                 closeBookingModal();
                 document.getElementById('successDialog').classList.remove('hidden');
             } catch (error) {
-                bookingError.textContent = 'Rezervimi nuk u dërgua. Kontrolloni lidhjen tuaj me internetin dhe provoni përsëri.';
+                bookingError.textContent = 'Rezervimi nuk u dërgua. Kontrolloni lidhjen me internetin dhe nëse FormSubmit është aktivizuar për këtë adresë, pastaj provoni përsëri.';
                 bookingError.classList.remove('hidden');
             } finally {
                 submitButton.disabled = false;
